@@ -185,7 +185,7 @@ st.caption("Matchup data sourced from pro player matchup charts. Learning paths 
 
 # ── Sidebar Navigation ─────────────────────────────────────────────────────────
 st.sidebar.title("Navigation")
-page = st.sidebar.radio("Go to", ["⚔️ Matchup Analyzer", "🛡️ Counterpicker", "📚 Learning Path", "📊 Overall Stats", "🎖️ Tier List", "👤 My Roster", "📈 My Progress"], label_visibility="collapsed")
+page = st.sidebar.radio("Go to", ["Matchup Analyzer", "Counterpicker", "Learning Path", "Overall Stats", "Tier List", "My Roster", "My Progress"], label_visibility="collapsed")
 
 # Add a spacer to push the "About this app" section to the bottom
 st.sidebar.markdown("<div style='min-height: 1vh;'></div>", unsafe_allow_html=True)
@@ -204,7 +204,7 @@ st.sidebar.markdown(
 # ══════════════════════════════════════════════════════════════════════════════
 # PAGE 1 — MATCHUP ANALYZER
 # ══════════════════════════════════════════════════════════════════════════════
-if page == "⚔️ Matchup Analyzer":
+if page == "Matchup Analyzer":
     st.header("Character Matchup Analyzer")
     st.markdown("Scores range from **0.0** (hard loss) to **1.0** (dominant win). **0.5 = even**.")
 
@@ -355,7 +355,7 @@ if page == "⚔️ Matchup Analyzer":
             col1, col2, col3 = st.columns(3)
 
             with col1:
-                st.subheader("✅ Advantages")
+                st.subheader("Advantages")
                 adv_df = df[df["Score"] >= 0.6][["Opponent", "Score"]].reset_index(drop=True)
                 if adv_df.empty:
                     st.info("No advantages in this dataset.")
@@ -363,7 +363,7 @@ if page == "⚔️ Matchup Analyzer":
                     st.dataframe(adv_df.style.map(color_score, subset=["Score"]), use_container_width=True, hide_index=True)
 
             with col2:
-                st.subheader("➖ Even")
+                st.subheader("Even")
                 even_df = df[(df["Score"] > 0.4) & (df["Score"] < 0.6)][["Opponent", "Score"]].reset_index(drop=True)
                 if even_df.empty:
                     st.info("No even matchups in this dataset.")
@@ -371,7 +371,7 @@ if page == "⚔️ Matchup Analyzer":
                     st.dataframe(even_df.style.map(color_score, subset=["Score"]), use_container_width=True, hide_index=True)
 
             with col3:
-                st.subheader("❌ Disadvantages")
+                st.subheader("Disadvantages")
                 dis_df = df[df["Score"] <= 0.4][["Opponent", "Score"]].reset_index(drop=True)
                 if dis_df.empty:
                     st.info("No disadvantages in this dataset.")
@@ -409,7 +409,7 @@ if page == "⚔️ Matchup Analyzer":
 # ══════════════════════════════════════════════════════════════════════════════
 # PAGE 2 — COUNTERPICK SUGGESTER
 # ══════════════════════════════════════════════════════════════════════════════
-elif page == "🛡️ Counterpicker":
+elif page == "Counterpicker":
     st.header("Counterpick Suggester")
     st.markdown("Find the best characters to counter an opponent you are struggling against.")
 
@@ -558,7 +558,7 @@ elif page == "🛡️ Counterpicker":
 # ══════════════════════════════════════════════════════════════════════════════
 # PAGE 3 — LEARNING PATH
 # ══════════════════════════════════════════════════════════════════════════════
-elif page == "📚 Learning Path":
+elif page == "Learning Path":
     st.header("Character Learning Path")
     st.markdown("Structured skill progression from zero to competitive. Complete stages in order.")
 
@@ -668,7 +668,7 @@ elif page == "📚 Learning Path":
 # ══════════════════════════════════════════════════════════════════════════════
 # PAGE 4 — OVERALL STATS
 # ══════════════════════════════════════════════════════════════════════════════
-elif page == "📊 Overall Stats":
+elif page == "Overall Stats":
     st.header("Overall Character Stats")
     st.markdown("A full roster overview showing every character's tier, difficulty, playstyle, and average matchup score.")
 
@@ -731,7 +731,7 @@ elif page == "📊 Overall Stats":
 # ══════════════════════════════════════════════════════════════════════════════
 # PAGE 5 — TIER LIST
 # ══════════════════════════════════════════════════════════════════════════════
-elif page == "🎖️ Tier List":
+elif page == "Tier List":
     st.header("Official SSBU Tier List (4th Edition)")
     with st.container(border=True):
         img = Image.open("media/ssbu-tier-list.png")
@@ -741,7 +741,7 @@ elif page == "🎖️ Tier List":
 # ══════════════════════════════════════════════════════════════════════════════
 # PAGE 6 — MY ROSTER
 # ══════════════════════════════════════════════════════════════════════════════
-elif page == "👤 My Roster":
+elif page == "My Roster":
     st.header("My Roster")
     st.markdown("Manage the characters you play and track your aggregate progress.")
 
@@ -787,21 +787,21 @@ elif page == "👤 My Roster":
             
             rm1, rm2, rm3 = st.columns(3)
             with rm1:
-                st.markdown("### 👑 Mains")
+                st.markdown("### Mains")
                 if mains:
                     for c in mains:
                         st.markdown(f"- {c}")
                 else:
                     st.caption("None")
             with rm2:
-                st.markdown("### 📈 Learning")
+                st.markdown("### Learning")
                 if learning:
                     for c in learning:
                         st.markdown(f"- {c}")
                 else:
                     st.caption("None")
             with rm3:
-                st.markdown("### 🤔 Want to Try")
+                st.markdown("### Want to Try")
                 if wtt:
                     for c in wtt:
                         st.markdown(f"- {c}")
@@ -882,7 +882,7 @@ elif page == "👤 My Roster":
 # ══════════════════════════════════════════════════════════════════════════════
 # PAGE 7 — MY PROGRESS
 # ══════════════════════════════════════════════════════════════════════════════
-elif page == "📈 My Progress":
+elif page == "My Progress":
     st.header("My Progress")
     st.markdown("Track your learning path progress across all characters.")
 
